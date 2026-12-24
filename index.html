@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для моей Светик ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;display:grid;place-items:center;padding:22px;font-family:Georgia,"Times New Roman",serif;color:#8d3158;background:radial-gradient(circle at 20% 20%,#fff7fb,transparent 35%),linear-gradient(145deg,#ffd8e8,#f8b8d2 55%,#fbdce9)}
+.card{width:min(600px,100%);position:relative;z-index:2;padding:38px 28px;text-align:center;border-radius:30px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 70px rgba(153,55,96,.18);backdrop-filter:blur(8px)}
+.small{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#c56b91}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.08;margin:14px 0}
+.heart{font-size:58px;display:inline-block;animation:beat 1.15s infinite}
+p{font:17px/1.75 Arial,sans-serif;color:#92506b;text-align:left}
+button{border:0;border-radius:999px;padding:15px 25px;margin-top:12px;color:white;font-size:16px;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#ed78a8,#d94f89);box-shadow:0 9px 22px rgba(217,79,137,.28)}
+#note{display:none;margin-top:22px;animation:appear .7s ease both}
+h2{font-size:25px;color:#b43f73}
+.signature{font-style:italic;color:#c04c7d;margin-top:20px;line-height:1.5}
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.75}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="small">для моей любимой Светланы</div>
+<div class="heart">💗</div>
+<h1>Светик, ты — моё самое тёплое чувство</h1>
+<p style="text-align:center">Это маленькое спасибо за целый год рядом… 💕</p>
+<button id="open">Открыть моё сердечко 💌</button>
+<section id="note">
+<p>Светик, я хочу сказать тебе не только о том, как сильно я тебя люблю, но и как сильно ценю всё, что ты для меня делаешь.</p>
+<p>Спасибо тебе за этот год — за каждый день, за все моменты, которые мы прожили вместе, за поддержку, тепло и за то, что ты всегда рядом. С тобой я никогда не чувствую себя одиноким. Ты стала для меня не просто любимой девушкой, а самым близким человеком — тем, с кем хочется делиться всем на свете.</p>
+<p>Иногда мне кажется, что ты заменяешь мне целый мир: и друзей, и поддержку, и дом, в который всегда хочется возвращаться. Я бесконечно благодарен тебе за твою верность, за честность и за то, что ни разу не дала мне усомниться в тебе. Я знаю, что могу на тебя положиться, и это для меня бесценно.</p>
+<p>Ты — лучшее, что есть в моей жизни сейчас. Мой самый красивый цветок, моё самое ценное сокровище и человек, которым я дорожу всем сердцем. Я хочу беречь тебя, радовать, поддерживать и каждый день напоминать, насколько ты особенная для меня.</p>
+<p>Спасибо, что этот год мы были вместе. Спасибо, что ты — это ты. Я очень горжусь тем, что рядом со мной именно ты.</p>
+<h2>Я люблю тебя, мой Светик. Очень. ❤️</h2>
+<div class="signature">Твой самый красивый, ахуенный и любимый мужчина! ❤️</div>
+</section>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('note').style.display='block';document.getElementById('open').textContent='Ты моё счастье 💖';});
+const symbols=['💗','💕','💖','🌸','💘'];
+function heart(){const el=document.createElement('span');el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(16+Math.random()*22)+'px';el.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),12500);}
+setInterval(heart,550);
+</script>
+</body>
+</html>
